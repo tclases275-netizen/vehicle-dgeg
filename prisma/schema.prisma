@@ -1,0 +1,40 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+  
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Vehicle {
+  id        Int      @id @default(autoincrement())
+  placa     String   @unique
+  color     String
+  modelo    String
+  marca     String
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
+
+model Conductor {
+  id Int  @id @default(autoincrement())
+  fullName String
+  identificacion String @unique
+  fecha_nacimiento String
+  numero_licencia String  @unique
+  tipo_licencia String
+  fecha_vencimiento_licencia String
+  telefono String 
+  direccion String  
+  estado String
+  vehiculo_asignado String
+  contacto_emergencia String 
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
